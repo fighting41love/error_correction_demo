@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文错别字纠正系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>中文错别字纠正系统</h1>
+        <p class="subtitle">上传文件或输入文本，智能检测并纠正错别字</p>
+    </header>
+
+    <div class="toolbar">
+        <div class="upload-section">
+            <label class="upload-btn" for="fileInput">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                上传文件
+            </label>
+            <input type="file" id="fileInput" accept=".txt,.docx,.pdf" hidden>
+            <span class="file-hint">支持 TXT / DOCX / PDF，最大 10MB</span>
+            <span class="file-name" id="fileName"></span>
+        </div>
+        <div class="action-section">
+            <button class="btn btn-primary" id="checkBtn" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                开始检测
+            </button>
+            <button class="btn btn-secondary" id="clearBtn">
+                清空
+            </button>
+            <button class="btn btn-demo" id="demoBtn">
+                加载示例
+            </button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <!-- 左侧：原文 -->
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <h2>原文内容</h2>
+                <span class="char-count" id="charCount">0 字</span>
+            </div>
+            <div class="panel-body">
+                <div class="text-display" id="textDisplay" contenteditable="true"
+                     data-placeholder="请上传文件或在此输入/粘贴中文文本..."></div>
+            </div>
+        </div>
+
+        <!-- 右侧：检测结果 -->
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <h2>检测结果</h2>
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="panel-body">
+                <div class="results-placeholder" id="resultsPlaceholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <p>上传文件后点击「开始检测」</p>
+                </div>
+                <div class="results-loading" id="resultsLoading" style="display:none">
+                    <div class="spinner"></div>
+                    <p>正在检测错别字...</p>
+                </div>
+                <div class="results-list" id="resultsList" style="display:none"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>当前模式: <strong>Mock 演示</strong> | 替换 <code>call_llm_for_correction()</code> 即可对接真实大模型 API</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
